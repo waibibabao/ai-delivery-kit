@@ -1,0 +1,849 @@
+{
+  "meta": {
+    "generated_at": "2026-12-15T22:25:48",
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "doc_count": 38,
+    "chunk_count": 476,
+    "vocab_size": 13603,
+    "corpus_name": "FastAPI 官方文档（简体中文）节选",
+    "threshold": 13.464,
+    "mode": "extractive"
+  },
+  "retrieval": {
+    "bm25": {
+      "hit@1": 0.9615,
+      "hit@3": 0.9615,
+      "hit@5": 0.9615,
+      "mrr": 0.9615,
+      "avg_latency_ms": 0.85,
+      "miss_count": 1,
+      "misses": [
+        {
+          "id": "q10",
+          "question": "测试 FastAPI 应用使用什么客户端？需要额外安装哪个依赖？",
+          "gold_doc": "tutorial__testing",
+          "top3_docs": [
+            "advanced__lifespan",
+            "index",
+            "advanced__lifespan"
+          ]
+        }
+      ]
+    },
+    "vector": {
+      "hit@1": 0.8846,
+      "hit@3": 0.9615,
+      "hit@5": 0.9615,
+      "mrr": 0.9231,
+      "avg_latency_ms": 0.18,
+      "miss_count": 1,
+      "misses": [
+        {
+          "id": "q10",
+          "question": "测试 FastAPI 应用使用什么客户端？需要额外安装哪个依赖？",
+          "gold_doc": "tutorial__testing",
+          "top3_docs": [
+            "index",
+            "advanced__lifespan",
+            "index"
+          ]
+        }
+      ]
+    },
+    "hybrid": {
+      "hit@1": 0.9615,
+      "hit@3": 0.9615,
+      "hit@5": 0.9615,
+      "mrr": 0.9615,
+      "avg_latency_ms": 1.01,
+      "miss_count": 1,
+      "misses": [
+        {
+          "id": "q10",
+          "question": "测试 FastAPI 应用使用什么客户端？需要额外安装哪个依赖？",
+          "gold_doc": "tutorial__testing",
+          "top3_docs": [
+            "advanced__lifespan",
+            "index",
+            "advanced__lifespan"
+          ]
+        }
+      ]
+    },
+    "_meta": {
+      "answerable_questions": 26,
+      "ks": [
+        1,
+        3,
+        5
+      ]
+    }
+  },
+  "calibration": {
+    "threshold": 13.464,
+    "rule": "confidence < threshold -> 拒答",
+    "metric": "balanced_accuracy",
+    "calibration": {
+      "answerable_count": 26,
+      "unanswerable_count": 8,
+      "answerable_conf_min": 11.1364,
+      "answerable_conf_median": 30.9877,
+      "answerable_conf_max": 53.7078,
+      "unanswerable_conf_min": 7.6441,
+      "unanswerable_conf_median": 9.9029,
+      "unanswerable_conf_max": 13.4628,
+      "answer_recall": 0.9231,
+      "refusal_recall": 1.0,
+      "balanced_accuracy": 0.9615,
+      "accuracy": 0.9412,
+      "confusion": {
+        "answered_answerable": 24,
+        "refused_answerable": 2,
+        "refused_unanswerable": 8,
+        "answered_unanswerable": 0
+      }
+    },
+    "top_candidates": [
+      {
+        "threshold": 13.4638,
+        "answer_recall": 0.9231,
+        "refusal_recall": 1.0,
+        "balanced_accuracy": 0.9615,
+        "accuracy": 0.9412
+      },
+      {
+        "threshold": 15.4334,
+        "answer_recall": 0.8846,
+        "refusal_recall": 1.0,
+        "balanced_accuracy": 0.9423,
+        "accuracy": 0.9118
+      },
+      {
+        "threshold": 17.0668,
+        "answer_recall": 0.8462,
+        "refusal_recall": 1.0,
+        "balanced_accuracy": 0.9231,
+        "accuracy": 0.8824
+      },
+      {
+        "threshold": 12.2117,
+        "answer_recall": 0.9615,
+        "refusal_recall": 0.875,
+        "balanced_accuracy": 0.9183,
+        "accuracy": 0.9412
+      },
+      {
+        "threshold": 17.306,
+        "answer_recall": 0.8077,
+        "refusal_recall": 1.0,
+        "balanced_accuracy": 0.9038,
+        "accuracy": 0.8529
+      },
+      {
+        "threshold": 12.8095,
+        "answer_recall": 0.9231,
+        "refusal_recall": 0.875,
+        "balanced_accuracy": 0.899,
+        "accuracy": 0.9118
+      },
+      {
+        "threshold": 18.4421,
+        "answer_recall": 0.7692,
+        "refusal_recall": 1.0,
+        "balanced_accuracy": 0.8846,
+        "accuracy": 0.8235
+      },
+      {
+        "threshold": 19.5678,
+        "answer_recall": 0.7308,
+        "refusal_recall": 1.0,
+        "balanced_accuracy": 0.8654,
+        "accuracy": 0.7941
+      }
+    ],
+    "generated_at": "2026-12-15T22:25:48"
+  },
+  "pipeline": {
+    "summary": {
+      "total": 34,
+      "answerable": 26,
+      "unanswerable": 8,
+      "refusal_accuracy": 0.9412,
+      "answer_recall": 0.9231,
+      "false_refusal_rate": 0.0769,
+      "refusal_recall": 1.0,
+      "citation_top1_accuracy": 0.9583,
+      "keyword_coverage_avg": 0.5769,
+      "keyword_coverage_answered_avg": 0.625,
+      "latency_p50_ms": 2.14,
+      "latency_p95_ms": 3.33,
+      "latency_avg_ms": 2.16,
+      "mode_counts": {
+        "extractive": 24,
+        "refusal": 10
+      },
+      "confusion": {
+        "answered_answerable": 24,
+        "refused_answerable": 2,
+        "refused_unanswerable": 8,
+        "answered_unanswerable": 0
+      },
+      "answerable_conf_min": 11.1364,
+      "unanswerable_conf_max": 13.4628
+    },
+    "rows": [
+      {
+        "id": "q01",
+        "category": "参数校验",
+        "question": "如何限制查询参数 q 的最大长度为 50 个字符？",
+        "answerable": true,
+        "gold_doc": "tutorial__query-params-str-validations",
+        "refused": false,
+        "refuse_correct": true,
+        "confidence": 53.7078,
+        "mode": "extractive",
+        "citations": [
+          "tutorial__query-params-str-validations",
+          "features"
+        ],
+        "citation_hit": true,
+        "keyword_coverage": 1.0,
+        "latency_ms": 3.3,
+        "answer": "但现在把 Query(max_length=50) 放到 Annotated 里，我们就在告诉 FastAPI，这个值需要额外校验，最大长度为 50 个字符。[1] 对数据进行校验，确保最大长度为 50 个字符[1] 字符串 (str) 字段，定义最小和最大长度。[3]"
+      },
+      {
+        "id": "q02",
+        "category": "参数校验",
+        "question": "路径参数 item_id 要求大于等于 1，应该用什么校验参数？",
+        "answerable": true,
+        "gold_doc": "tutorial__path-params-numeric-validations",
+        "refused": false,
+        "refuse_correct": true,
+        "confidence": 46.7006,
+        "mode": "extractive",
+        "citations": [
+          "tutorial__path-params-numeric-validations",
+          "tutorial__path-params-numeric-validations"
+        ],
+        "citation_hit": true,
+        "keyword_coverage": 0.5,
+        "latency_ms": 2.4,
+        "answer": "在这里，使用 ge=1 后，item_id 必须是一个整数，值要大于等于（greater than or equal）1。[1] le：小于等于（less than or equal）[1] ge：大于等于（greater than or equal）[3]"
+      },
+      {
+        "id": "q03",
+        "category": "响应",
+        "question": "如何把接口的默认成功状态码改成 201？",
+        "answerable": true,
+        "gold_doc": "tutorial__response-status-code",
+        "refused": false,
+        "refuse_correct": true,
+        "confidence": 25.3724,
+        "mode": "extractive",
+        "citations": [
+          "tutorial__response-status-code",
+          "tutorial__response-status-code",
+          "tutorial__handling-errors"
+        ],
+        "citation_hit": true,
+        "keyword_coverage": 0.5,
+        "latency_ms": 2.14,
+        "answer": "201 表示“已创建”的状态码。[1] 200 是默认状态码，表示一切“OK”[2] 那些“200”状态码表示请求在某种程度上“成功”。[3]"
+      },
+      {
+        "id": "q04",
+        "category": "后台任务",
+        "question": "想让发送邮件这类耗时操作在返回响应之后再执行，应该用什么？",
+        "answerable": true,
+        "gold_doc": "tutorial__background-tasks",
+        "refused": false,
+        "refuse_correct": true,
+        "confidence": 44.743,
+        "mode": "extractive",
+        "citations": [
+          "tutorial__background-tasks",
+          "tutorial__middleware"
+        ],
+        "citation_hit": true,
+        "keyword_coverage": 0.0,
+        "latency_ms": 2.71,
+        "answer": "你可以定义在返回响应后运行的后台任务。[1] 执行操作后发送的电子邮件通知：[1] “中间件”是一个函数，它会在每个特定的*路径操作*处理每个请求之前运行，也会在返回每个响应之前运行。[2]"
+      },
+      {
+        "id": "q05",
+        "category": "跨域",
+        "question": "如何允许其他域名的前端跨域访问 FastAPI 接口？",
+        "answerable": true,
+        "gold_doc": "tutorial__cors",
+        "refused": false,
+        "refuse_correct": true,
+        "confidence": 17.0658,
+        "mode": "extractive",
+        "citations": [
+          "tutorial__cors",
+          "tutorial__security__first-steps",
+          "tutorial__cors"
+        ],
+        "citation_hit": true,
+        "keyword_coverage": 0.0,
+        "latency_ms": 2.24,
+        "answer": "在这种情况下，它必须包含 http://localhost:8080，这样 :8080 的前端才能正常工作。[1] 而前端在另一个域名，或同一域名的不同路径（或在移动应用中）。[2] CORS 或者「跨域资源共享」 指浏览器中运行的前端拥有与后端通信的 JavaScript 代码，而后端处于与前端不同的「源」的情况。[3]"
+      },
+      {
+        "id": "q06",
+        "category": "中间件",
+        "question": "添加多个中间件时，哪个中间件最先处理请求？",
+        "answerable": true,
+        "gold_doc": "tutorial__middleware",
+        "refused": false,
+        "refuse_correct": true,
+        "confidence": 43.5368,
+        "mode": "extractive",
+        "citations": [
+          "tutorial__middleware"
+        ],
+        "citation_hit": true,
+        "keyword_coverage": 1.0,
+        "latency_ms": 2.21,
+        "answer": "当你使用 @app.middleware() 装饰器或 app.add_middleware() 方法添加多个中间件时，每个新中间件都会包裹应用，形成一个栈。[1] 最后添加的中间件是“最外层”的，最先添加的是“最内层”的。[1] 在请求路径上，最外层的中间件先运行。[1]"
+      },
+      {
+        "id": "q07",
+        "category": "依赖注入",
+        "question": "同一个依赖项在一次请求中会被 FastAPI 调用多次吗？",
+        "answerable": true,
+        "gold_doc": "tutorial__dependencies__sub-dependencies",
+        "refused": false,
+        "refuse_correct": true,
+        "confidence": 38.584,
+        "mode": "extractive",
+        "citations": [
+          "tutorial__dependencies__sub-dependencies"
+        ],
+        "citation_hit": true,
+        "keyword_coverage": 1.0,
+        "latency_ms": 2.86,
+        "answer": "如果在同一个*路径操作* 多次声明了同一个依赖项，例如，多个依赖项共用一个子依赖项，FastAPI 在处理同一请求时，只调用一次该子依赖项。[1] FastAPI 不会为同一个请求多次调用同一个依赖项，而是把依赖项的返回值进行「缓存」，并把它传递给同一请求中所有需要使用该返回值的「依赖方」。[1] 在高级使用场景中，如果不想使用「缓存」值，而是需要在同一请求的每一步操作（可能多次）中都实际调用依赖项，可以在使用 Depends 时设置参数 use_cache=False：[1]"
+      },
+      {
+        "id": "q08",
+        "category": "安全认证",
+        "question": "OAuth2PasswordBearer 实例化时需要传入什么参数？",
+        "answerable": true,
+        "gold_doc": "tutorial__security__first-steps",
+        "refused": false,
+        "refuse_correct": true,
+        "confidence": 18.4411,
+        "mode": "extractive",
+        "citations": [
+          "tutorial__security__first-steps",
+          "tutorial__security__first-steps",
+          "advanced__middleware"
+        ],
+        "citation_hit": true,
+        "keyword_coverage": 1.0,
+        "latency_ms": 1.62,
+        "answer": "创建 OAuth2PasswordBearer 类实例时，需要传入 tokenUrl 参数。[1] oauth2_scheme 变量是 OAuth2PasswordBearer 的一个实例，同时它也是“可调用”的。[2] app.add_middleware() 的第一个参数是中间件的类，其它参数则是要传递给中间件的参数。[3]"
+      },
+      {
+        "id": "q09",
+        "category": "安全认证",
+        "question": "实现 JWT 令牌的生成和校验需要安装哪个库？密码哈希用哪个库？",
+        "answerable": true,
+        "gold_doc": "tutorial__security__oauth2-jwt",
+        "refused": false,
+        "refuse_correct": true,
+        "confidence": 48.4446,
+        "mode": "extractive",
+        "citations": [
+          "tutorial__security__oauth2-jwt",
+          "tutorial__security__oauth2-jwt",
+          "tutorial__security__oauth2-jwt"
+        ],
+        "citation_hit": true,
+        "keyword_coverage": 0.5,
+        "latency_ms": 2.3,
+        "answer": "我们需要安装 PyJWT，以便在 Python 中生成和校验 JWT 令牌。[1] 创建变量 ALGORITHM，设置用于签名 JWT 令牌的算法，这里设为 \"HS256\"。[2] 现在我们已经有了完整的安全流程，接下来用 JWT 令牌和安全的密码哈希，让应用真正安全起来。[3]"
+      },
+      {
+        "id": "q10",
+        "category": "测试",
+        "question": "测试 FastAPI 应用使用什么客户端？需要额外安装哪个依赖？",
+        "answerable": true,
+        "gold_doc": "tutorial__testing",
+        "refused": false,
+        "refuse_correct": true,
+        "confidence": 15.4324,
+        "mode": "extractive",
+        "citations": [
+          "advanced__lifespan",
+          "index",
+          "advanced__lifespan"
+        ],
+        "citation_hit": false,
+        "keyword_coverage": 0.5,
+        "latency_ms": 2.5,
+        "answer": "关闭时，代码块退出并关闭客户端。[1] 额外的 FastAPI 可选依赖：[2] 使用 uv add httpx2 安装 HTTP 客户端。[3]"
+      },
+      {
+        "id": "q11",
+        "category": "生命周期",
+        "question": "希望在应用启动时创建一个 HTTP 客户端并在请求之间共享，应该怎么做？",
+        "answerable": true,
+        "gold_doc": "advanced__lifespan",
+        "refused": false,
+        "refuse_correct": true,
+        "confidence": 50.7584,
+        "mode": "extractive",
+        "citations": [
+          "advanced__lifespan",
+          "advanced__lifespan"
+        ],
+        "citation_hit": true,
+        "keyword_coverage": 0.5,
+        "latency_ms": 2.98,
+        "answer": "使用 Depends(your_dependency, scope=\"lifespan\") 可以在启动时创建一次资源，并在请求之间共享它。[1] HTTP 客户端。[1] 访问数据库时，你可以在请求之间共享引擎或连接池。[2]"
+      },
+      {
+        "id": "q12",
+        "category": "配置管理",
+        "question": "如何从 .env 文件读取配置到 Pydantic 的 Settings 模型？",
+        "answerable": true,
+        "gold_doc": "advanced__settings",
+        "refused": false,
+        "refuse_correct": true,
+        "confidence": 30.921,
+        "mode": "extractive",
+        "citations": [
+          "advanced__settings",
+          "advanced__settings",
+          "advanced__settings"
+        ],
+        "citation_hit": true,
+        "keyword_coverage": 1.0,
+        "latency_ms": 2.0,
+        "answer": "这里我们在你的 Pydantic Settings 类中定义配置项 env_file，并将其设置为我们想要使用的 dotenv 文件名。[1] 你可以使用 Pydantic Settings 来处理应用的设置或配置，享受 Pydantic 模型的全部能力。[2] 你可以在 Pydantic Settings：Dotenv（.env）支持 中阅读更多信息。[3]"
+      },
+      {
+        "id": "q13",
+        "category": "部署",
+        "question": "在 Docker 容器里运行 FastAPI 应用，Dockerfile 的 CMD 怎么写？",
+        "answerable": true,
+        "gold_doc": "deployment__docker",
+        "refused": false,
+        "refuse_correct": true,
+        "confidence": 22.6584,
+        "mode": "extractive",
+        "citations": [
+          "deployment__docker",
+          "deployment__docker"
+        ],
+        "citation_hit": true,
+        "keyword_coverage": 1.0,
+        "latency_ms": 2.34,
+        "answer": "CMD 指令有两种写法：[1] CMD [\"fastapi\", \"run\", \"app/main.py\", \"--port\", \"80\"][1] 当然，也有一些特殊情况，你可能希望让一个容器里运行多个 Uvicorn worker 进程。[2]"
+      },
+      {
+        "id": "q14",
+        "category": "部署",
+        "question": "要启动 4 个工作进程，命令行应该怎么写？",
+        "answerable": true,
+        "gold_doc": "deployment__server-workers",
+        "refused": false,
+        "refuse_correct": true,
+        "confidence": 35.3371,
+        "mode": "extractive",
+        "citations": [
+          "deployment__server-workers",
+          "deployment__server-workers"
+        ],
+        "citation_hit": true,
+        "keyword_coverage": 1.0,
+        "latency_ms": 2.74,
+        "answer": "您可以使用 --workers 命令行选项来启动多个工作进程：[1] 这里唯一的新选项是 --workers 告诉 Uvicorn 启动 4 个工作进程。[2] 您还可以看到它显示了每个进程的 PID，父进程（这是进程管理器）的 PID 为27365，每个工作进程的 PID 为：27368、27369， 27370和27367。[2]"
+      },
+      {
+        "id": "q15",
+        "category": "响应",
+        "question": "如何限制接口只返回模型中声明的部分字段？",
+        "answerable": true,
+        "gold_doc": "tutorial__response-model",
+        "refused": false,
+        "refuse_correct": true,
+        "confidence": 19.5668,
+        "mode": "extractive",
+        "citations": [
+          "tutorial__response-model",
+          "tutorial__sql-databases",
+          "tutorial__response-model"
+        ],
+        "citation_hit": true,
+        "keyword_coverage": 0.0,
+        "latency_ms": 2.5,
+        "answer": "对于 FastAPI，它会查看返回类型并确保你返回的内容只包含该类型中声明的字段。[1] 确保返回模型始终提供一个值并且始终是 int（而不是 None）对 API 客户端非常有用，他们可以在这种确定性下编写更简单的代码。[2] 这样即使函数返回了更多数据，响应也只会包含响应模型中声明的字段。[3]"
+      },
+      {
+        "id": "q16",
+        "category": "错误处理",
+        "question": "接口里如何返回 404 错误？",
+        "answerable": true,
+        "gold_doc": "tutorial__handling-errors",
+        "refused": true,
+        "refuse_correct": false,
+        "confidence": 11.1364,
+        "mode": "refusal",
+        "citations": [],
+        "citation_hit": null,
+        "keyword_coverage": 0.0,
+        "latency_ms": 1.0,
+        "answer": "抱歉，知识库中没有找到与该问题足够相关的依据。为避免给出不可靠的回答，我先不作猜测。\n建议：换一种更具体的问法（带上模块名、参数名或报错信息），或联系文档负责人补充资料。"
+      },
+      {
+        "id": "q17",
+        "category": "路由",
+        "question": "/users/me 和 /users/{user_id} 两个路由同时存在时要注意什么？",
+        "answerable": true,
+        "gold_doc": "tutorial__path-params",
+        "refused": false,
+        "refuse_correct": true,
+        "confidence": 31.0543,
+        "mode": "extractive",
+        "citations": [
+          "tutorial__path-params",
+          "tutorial__security__simple-oauth2"
+        ],
+        "citation_hit": true,
+        "keyword_coverage": 1.0,
+        "latency_ms": 2.21,
+        "answer": "由于*路径操作*是按顺序依次运行的，因此，一定要在 /users/{user_id} 之前声明 /users/me ：[1] 否则，/users/{user_id} 将匹配 /users/me，FastAPI 会认为正在接收值为 \"me\" 的 user_id 参数。[1] 然后，执行 /users/me 路径的 GET 操作。[3]"
+      },
+      {
+        "id": "q18",
+        "category": "测试",
+        "question": "测试时如何替换某个依赖项，比如数据库会话？",
+        "answerable": true,
+        "gold_doc": "advanced__testing-dependencies",
+        "refused": false,
+        "refuse_correct": true,
+        "confidence": 25.7981,
+        "mode": "extractive",
+        "citations": [
+          "advanced__testing-dependencies",
+          "advanced__lifespan"
+        ],
+        "citation_hit": true,
+        "keyword_coverage": 0.0,
+        "latency_ms": 2.09,
+        "answer": "有些场景下，您可能需要在测试时覆盖依赖项。[1] 反之，要在测试期间（或只是为某些特定测试）提供只用于测试的依赖项，并使用此依赖项的值替换原有依赖项的值。[1] 为每个请求提供独立的数据库会话，以便它提交或回滚自己的事务。[2]"
+      },
+      {
+        "id": "q19",
+        "category": "工程结构",
+        "question": "如何把路由拆分到多个文件？",
+        "answerable": true,
+        "gold_doc": "tutorial__bigger-applications",
+        "refused": true,
+        "refuse_correct": false,
+        "confidence": 12.8085,
+        "mode": "refusal",
+        "citations": [],
+        "citation_hit": null,
+        "keyword_coverage": 0.0,
+        "latency_ms": 1.22,
+        "answer": "抱歉，知识库中没有找到与该问题足够相关的依据。为避免给出不可靠的回答，我先不作猜测。\n建议：换一种更具体的问法（带上模块名、参数名或报错信息），或联系文档负责人补充资料。"
+      },
+      {
+        "id": "q20",
+        "category": "部署安全",
+        "question": "HTTPS 证书可以用哪个免费服务获取？",
+        "answerable": true,
+        "gold_doc": "deployment__https",
+        "refused": false,
+        "refuse_correct": true,
+        "confidence": 27.8443,
+        "mode": "extractive",
+        "citations": [
+          "deployment__https",
+          "deployment__https"
+        ],
+        "citation_hit": true,
+        "keyword_coverage": 0.0,
+        "latency_ms": 2.11,
+        "answer": "它以自动方式免费提供 HTTPS 证书。[1] 我们的想法是自动获取和更新这些证书，以便你可以永远免费拥有安全的 HTTPS。[1] 要使用 HTTPS，服务器需要拥有由第三方生成的\"证书(certificate)\"。[3]"
+      },
+      {
+        "id": "q21",
+        "category": "部署",
+        "question": "在 Nginx 或 Traefik 代理后面运行容器时，Docker CMD 需要加什么参数？",
+        "answerable": true,
+        "gold_doc": "deployment__docker",
+        "refused": false,
+        "refuse_correct": true,
+        "confidence": 45.7963,
+        "mode": "extractive",
+        "citations": [
+          "deployment__docker",
+          "deployment__docker"
+        ],
+        "citation_hit": true,
+        "keyword_coverage": 1.0,
+        "latency_ms": 4.0,
+        "answer": "CMD fastapi run app/main.py --port 80[1] 如果你在 Nginx 或 Traefik 等 TLS 终止代理（负载均衡器）后面运行容器，请添加 --proxy-headers 选项，这会通过 FastAPI CLI 告诉 Uvicorn 信任该代理发送的标头，表明应用运行在 HTTPS 后等。[1] 使用容器时，通常会有某个组件监听主端口。[3]"
+      },
+      {
+        "id": "q22",
+        "category": "生命周期",
+        "question": "已经弃用的 @app.on_event 应该迁移成什么写法？",
+        "answerable": true,
+        "gold_doc": "advanced__lifespan",
+        "refused": false,
+        "refuse_correct": true,
+        "confidence": 26.2144,
+        "mode": "extractive",
+        "citations": [
+          "advanced__lifespan",
+          "tutorial__sql-databases"
+        ],
+        "citation_hit": true,
+        "keyword_coverage": 0.5,
+        "latency_ms": 2.85,
+        "answer": "@app.on_event(\"startup\") 和 @app.on_event(\"shutdown\") 装饰器已弃用。[1] 如果你向 FastAPI() 传入 lifespan 处理函数，FastAPI 会跳过已弃用的事件处理函数。[1] SQLModel 将会拥有封装 Alembic 的迁移工具，但目前你可以直接使用 Alembic。[2]"
+      },
+      {
+        "id": "q23",
+        "category": "数据库",
+        "question": "FastAPI 的 SQL 数据库示例推荐使用哪个库？",
+        "answerable": true,
+        "gold_doc": "tutorial__sql-databases",
+        "refused": false,
+        "refuse_correct": true,
+        "confidence": 17.305,
+        "mode": "extractive",
+        "citations": [
+          "tutorial__sql-databases",
+          "tutorial__sql-databases"
+        ],
+        "citation_hit": true,
+        "keyword_coverage": 1.0,
+        "latency_ms": 1.92,
+        "answer": "FastAPI 并不要求你使用 SQL（关系型）数据库。[1] Microsoft SQL Server 等[1] 你可以使用 SQLModel 与 SQL 数据库进行交互，并通过*数据模型*和*表模型*简化代码。[2]"
+      },
+      {
+        "id": "q24",
+        "category": "请求体",
+        "question": "Pydantic 嵌套模型中，模型里的列表字段应该怎么声明？",
+        "answerable": true,
+        "gold_doc": "tutorial__body-nested-models",
+        "refused": false,
+        "refuse_correct": true,
+        "confidence": 36.0154,
+        "mode": "extractive",
+        "citations": [
+          "tutorial__body-nested-models",
+          "tutorial__body-nested-models",
+          "tutorial__body-nested-models"
+        ],
+        "citation_hit": true,
+        "keyword_coverage": 0.0,
+        "latency_ms": 2.38,
+        "answer": "这将使 tags 成为一个由元素组成的列表。[1] 例如，在 Image 模型中我们有一个 url 字段，我们可以把它声明为 Pydantic 的 HttpUrl，而不是 str：[2] 你可以定义任意深度的嵌套模型：[3]"
+      },
+      {
+        "id": "q25",
+        "category": "请求体",
+        "question": "如何在 Pydantic 模型内部给字段添加校验和元数据？",
+        "answerable": true,
+        "gold_doc": "tutorial__body-fields",
+        "refused": false,
+        "refuse_correct": true,
+        "confidence": 44.2447,
+        "mode": "extractive",
+        "citations": [
+          "tutorial__body-fields",
+          "tutorial__body-fields",
+          "tutorial__query-params-str-validations"
+        ],
+        "citation_hit": true,
+        "keyword_coverage": 1.0,
+        "latency_ms": 2.11,
+        "answer": "与在*路径操作函数*中使用 Query、Path 、Body 声明校验与元数据的方式一样，可以使用 Pydantic 的 Field 在 Pydantic 模型内部声明校验和元数据。[1] Pydantic 的 Field 可以为模型属性声明更多校验和元数据。[2] 通用的校验和元数据：[3]"
+      },
+      {
+        "id": "q26",
+        "category": "工程结构",
+        "question": "创建 FastAPI 工程时，官方文档推荐用什么工具管理虚拟环境和依赖？",
+        "answerable": true,
+        "gold_doc": "virtual-environments",
+        "refused": false,
+        "refuse_correct": true,
+        "confidence": 49.0633,
+        "mode": "extractive",
+        "citations": [
+          "virtual-environments",
+          "tutorial__index"
+        ],
+        "citation_hit": true,
+        "keyword_coverage": 1.0,
+        "latency_ms": 3.33,
+        "answer": "对于 FastAPI 工程，我推荐使用 uv 来管理工程、依赖项和虚拟环境。[1] uv 会自动为工程创建虚拟环境。[1] 如果你更喜欢手动管理虚拟环境和包，请创建并激活一个虚拟环境，然后使用 pip install \"fastapi[standard]\" 安装 FastAPI。[2]"
+      },
+      {
+        "id": "u01",
+        "category": "越界问题",
+        "question": "FastAPI 的官方商业授权费用是多少？",
+        "answerable": false,
+        "gold_doc": null,
+        "refused": true,
+        "refuse_correct": true,
+        "confidence": 10.3715,
+        "mode": "refusal",
+        "citations": [],
+        "citation_hit": null,
+        "keyword_coverage": 0.0,
+        "latency_ms": 1.48,
+        "answer": "抱歉，知识库中没有找到与该问题足够相关的依据。为避免给出不可靠的回答，我先不作猜测。\n建议：换一种更具体的问法（带上模块名、参数名或报错信息），或联系文档负责人补充资料。"
+      },
+      {
+        "id": "u02",
+        "category": "越界问题",
+        "question": "如何在 FastAPI 项目里接入微信支付 SDK？",
+        "answerable": false,
+        "gold_doc": null,
+        "refused": true,
+        "refuse_correct": true,
+        "confidence": 7.6441,
+        "mode": "refusal",
+        "citations": [],
+        "citation_hit": null,
+        "keyword_coverage": 0.0,
+        "latency_ms": 1.43,
+        "answer": "抱歉，知识库中没有找到与该问题足够相关的依据。为避免给出不可靠的回答，我先不作猜测。\n建议：换一种更具体的问法（带上模块名、参数名或报错信息），或联系文档负责人补充资料。"
+      },
+      {
+        "id": "u03",
+        "category": "越界问题",
+        "question": "FastAPI 支持用 PHP 编写后端接口吗？",
+        "answerable": false,
+        "gold_doc": null,
+        "refused": true,
+        "refuse_correct": true,
+        "confidence": 9.3879,
+        "mode": "refusal",
+        "citations": [],
+        "citation_hit": null,
+        "keyword_coverage": 0.0,
+        "latency_ms": 1.44,
+        "answer": "抱歉，知识库中没有找到与该问题足够相关的依据。为避免给出不可靠的回答，我先不作猜测。\n建议：换一种更具体的问法（带上模块名、参数名或报错信息），或联系文档负责人补充资料。"
+      },
+      {
+        "id": "u04",
+        "category": "越界问题",
+        "question": "如何用 FastAPI 训练一个图像分类模型？",
+        "answerable": false,
+        "gold_doc": null,
+        "refused": true,
+        "refuse_correct": true,
+        "confidence": 8.681,
+        "mode": "refusal",
+        "citations": [],
+        "citation_hit": null,
+        "keyword_coverage": 0.0,
+        "latency_ms": 1.32,
+        "answer": "抱歉，知识库中没有找到与该问题足够相关的依据。为避免给出不可靠的回答，我先不作猜测。\n建议：换一种更具体的问法（带上模块名、参数名或报错信息），或联系文档负责人补充资料。"
+      },
+      {
+        "id": "u05",
+        "category": "越界问题",
+        "question": "FastAPI 背后的公司 2025 年营收是多少？",
+        "answerable": false,
+        "gold_doc": null,
+        "refused": true,
+        "refuse_correct": true,
+        "confidence": 9.4342,
+        "mode": "refusal",
+        "citations": [],
+        "citation_hit": null,
+        "keyword_coverage": 0.0,
+        "latency_ms": 1.26,
+        "answer": "抱歉，知识库中没有找到与该问题足够相关的依据。为避免给出不可靠的回答，我先不作猜测。\n建议：换一种更具体的问法（带上模块名、参数名或报错信息），或联系文档负责人补充资料。"
+      },
+      {
+        "id": "u06",
+        "category": "越界问题",
+        "question": "如何为 FastAPI 在 Kubernetes 上配置 HPA 自动扩缩容？",
+        "answerable": false,
+        "gold_doc": null,
+        "refused": true,
+        "refuse_correct": true,
+        "confidence": 13.4628,
+        "mode": "refusal",
+        "citations": [],
+        "citation_hit": null,
+        "keyword_coverage": 0.0,
+        "latency_ms": 1.36,
+        "answer": "抱歉，知识库中没有找到与该问题足够相关的依据。为避免给出不可靠的回答，我先不作猜测。\n建议：换一种更具体的问法（带上模块名、参数名或报错信息），或联系文档负责人补充资料。"
+      },
+      {
+        "id": "u07",
+        "category": "越界问题",
+        "question": "FastAPI 官方推荐的 MySQL 连接池大小是多少？",
+        "answerable": false,
+        "gold_doc": null,
+        "refused": true,
+        "refuse_correct": true,
+        "confidence": 12.2107,
+        "mode": "refusal",
+        "citations": [],
+        "citation_hit": null,
+        "keyword_coverage": 0.0,
+        "latency_ms": 1.48,
+        "answer": "抱歉，知识库中没有找到与该问题足够相关的依据。为避免给出不可靠的回答，我先不作猜测。\n建议：换一种更具体的问法（带上模块名、参数名或报错信息），或联系文档负责人补充资料。"
+      },
+      {
+        "id": "u08",
+        "category": "越界问题",
+        "question": "FastAPI 内置的短信验证码发送接口怎么调用？",
+        "answerable": false,
+        "gold_doc": null,
+        "refused": true,
+        "refuse_correct": true,
+        "confidence": 11.2034,
+        "mode": "refusal",
+        "citations": [],
+        "citation_hit": null,
+        "keyword_coverage": 0.0,
+        "latency_ms": 1.72,
+        "answer": "抱歉，知识库中没有找到与该问题足够相关的依据。为避免给出不可靠的回答，我先不作猜测。\n建议：换一种更具体的问法（带上模块名、参数名或报错信息），或联系文档负责人补充资料。"
+      }
+    ]
+  },
+  "summary": {
+    "total": 34,
+    "answerable": 26,
+    "unanswerable": 8,
+    "refusal_accuracy": 0.9412,
+    "answer_recall": 0.9231,
+    "false_refusal_rate": 0.0769,
+    "refusal_recall": 1.0,
+    "citation_top1_accuracy": 0.9583,
+    "keyword_coverage_avg": 0.5769,
+    "keyword_coverage_answered_avg": 0.625,
+    "latency_p50_ms": 2.14,
+    "latency_p95_ms": 3.33,
+    "latency_avg_ms": 2.16,
+    "mode_counts": {
+      "extractive": 24,
+      "refusal": 10
+    },
+    "confusion": {
+      "answered_answerable": 24,
+      "refused_answerable": 2,
+      "refused_unanswerable": 8,
+      "answered_unanswerable": 0
+    },
+    "answerable_conf_min": 11.1364,
+    "unanswerable_conf_max": 13.4628
+  },
+  "report_markdown": "# 知识库问答引擎 · 评测报告（自动生成）\n\n- 生成时间：2026-12-15T22:25:48\n- 运行环境：Python 3.13.14 / Windows-11-10.0.26300-SP0\n- 语料：38 篇真实文档（FastAPI 官方文档（简体中文）节选），切块 476 个，词表 13603 项\n- 评测集：34 题（可回答 26 题 + 越界不可回答 8 题），人工依据原文编写答案要点\n- 回答模式：extractive；拒答阈值：13.464（confidence < threshold -> 拒答）\n\n## 1. 检索方案对比（只看召回，可回答问题 n=26）\n\n| 方案 | Hit@1 | Hit@3 | Hit@5 | MRR | 平均耗时(ms) | 未命中数 |\n| --- | --- | --- | --- | --- | --- | --- |\n| bm25 | 96.2% | 96.2% | 96.2% | 0.9615 | 0.85 | 1 |\n| vector | 88.5% | 96.2% | 96.2% | 0.9231 | 0.18 | 1 |\n| hybrid | 96.2% | 96.2% | 96.2% | 0.9615 | 1.01 | 1 |\n\n> Hit@k：参考答案所在文档是否出现在前 k 条证据中；MRR：首个正确文档排名倒数的平均值，越接近 1 越好。\n\n## 2. 拒答阈值校准（置信度 = 问题词项在全库的最高 BM25 分）\n\n- 可回答题置信度：min=11.1364，median=30.9877，max=53.7078\n- 越界题置信度：min=7.6441，median=9.9029，max=13.4628\n- 选定阈值 **13.464**：可回答题正确回答率 92.3%，越界题拒答率 100.0%，平衡准确率 0.9615\n- 混淆矩阵：答对可回答 24，误拒可回答 2，正确拒答越界 8，误答越界 0\n\n| 候选阈值 | 可回答题回答率 | 越界题拒答率 | 平衡准确率 | 整体准确率 |\n| --- | --- | --- | --- | --- |\n| 13.4638 | 92.3% | 100.0% | 0.9615 | 0.9412 |\n| 15.4334 | 88.5% | 100.0% | 0.9423 | 0.9118 |\n| 17.0668 | 84.6% | 100.0% | 0.9231 | 0.8824 |\n| 12.2117 | 96.2% | 87.5% | 0.9183 | 0.9412 |\n| 17.306 | 80.8% | 100.0% | 0.9038 | 0.8529 |\n| 12.8095 | 92.3% | 87.5% | 0.8990 | 0.9118 |\n| 18.4421 | 76.9% | 100.0% | 0.8846 | 0.8235 |\n| 19.5678 | 73.1% | 100.0% | 0.8654 | 0.7941 |\n\n## 3. 端到端指标（真实调用 pipeline.ask）\n\n| 指标 | 数值 | 说明 |\n| --- | --- | --- |\n| 拒答准确率 | 94.1% | 该答的答、该拒的拒，占全部题目的比例 |\n| 可回答问题回答率 | 92.3% | 可回答问题中没有被误拒的比例 |\n| 可回答问题误拒率 | 7.7% | 越低越好 |\n| 越界问题拒答率 | 100.0% | 越高说明防幻觉闸门越可靠 |\n| 引用 Top1 命中率 | 95.8% | 已作答题目中，首条引用正是标准答案所在文档的比例 |\n| 答案要点覆盖率（可回答） | 57.7% | 答案包含人工标注要点的平均比例（拒答记 0） |\n| 答案要点覆盖率（已作答） | 62.5% | 仅统计未拒答的可回答问题 |\n| 延迟 P50 / P95 | 2.14 / 3.33 ms | 本机单进程、离线抽取式模式 |\n| 回答模式分布 | {'extractive': 24, 'refusal': 10} | extractive=抽取式，refusal=拒答 |\n\n## 4. 逐题明细\n\n| ID | 期望 | 实际 | 置信度 | 引用命中 | 要点覆盖 | 延迟(ms) | 问题 |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| q01 | 回答 | 回答 | 53.7078 | 是 | 100% | 3.3 | 如何限制查询参数 q 的最大长度为 50 个字符？ |\n| q02 | 回答 | 回答 | 46.7006 | 是 | 50% | 2.4 | 路径参数 item_id 要求大于等于 1，应该用什么校验参数？ |\n| q03 | 回答 | 回答 | 25.3724 | 是 | 50% | 2.14 | 如何把接口的默认成功状态码改成 201？ |\n| q04 | 回答 | 回答 | 44.743 | 是 | 0% | 2.71 | 想让发送邮件这类耗时操作在返回响应之后再执行，应该用什么？ |\n| q05 | 回答 | 回答 | 17.0658 | 是 | 0% | 2.24 | 如何允许其他域名的前端跨域访问 FastAPI 接口？ |\n| q06 | 回答 | 回答 | 43.5368 | 是 | 100% | 2.21 | 添加多个中间件时，哪个中间件最先处理请求？ |\n| q07 | 回答 | 回答 | 38.584 | 是 | 100% | 2.86 | 同一个依赖项在一次请求中会被 FastAPI 调用多次吗？ |\n| q08 | 回答 | 回答 | 18.4411 | 是 | 100% | 1.62 | OAuth2PasswordBearer 实例化时需要传入什么参数？ |\n| q09 | 回答 | 回答 | 48.4446 | 是 | 50% | 2.3 | 实现 JWT 令牌的生成和校验需要安装哪个库？密码哈希用哪个库？ |\n| q10 | 回答 | 回答 | 15.4324 | 否 | 50% | 2.5 | 测试 FastAPI 应用使用什么客户端？需要额外安装哪个依赖？ |\n| q11 | 回答 | 回答 | 50.7584 | 是 | 50% | 2.98 | 希望在应用启动时创建一个 HTTP 客户端并在请求之间共享，应该怎么做？ |\n| q12 | 回答 | 回答 | 30.921 | 是 | 100% | 2.0 | 如何从 .env 文件读取配置到 Pydantic 的 Settings 模型？ |\n| q13 | 回答 | 回答 | 22.6584 | 是 | 100% | 2.34 | 在 Docker 容器里运行 FastAPI 应用，Dockerfile 的 CMD 怎么写？ |\n| q14 | 回答 | 回答 | 35.3371 | 是 | 100% | 2.74 | 要启动 4 个工作进程，命令行应该怎么写？ |\n| q15 | 回答 | 回答 | 19.5668 | 是 | 0% | 2.5 | 如何限制接口只返回模型中声明的部分字段？ |\n| q16 | 回答 | 拒答 ❌ | 11.1364 | - | 0% | 1.0 | 接口里如何返回 404 错误？ |\n| q17 | 回答 | 回答 | 31.0543 | 是 | 100% | 2.21 | /users/me 和 /users/{user_id} 两个路由同时存在时要注意什么？ |\n| q18 | 回答 | 回答 | 25.7981 | 是 | 0% | 2.09 | 测试时如何替换某个依赖项，比如数据库会话？ |\n| q19 | 回答 | 拒答 ❌ | 12.8085 | - | 0% | 1.22 | 如何把路由拆分到多个文件？ |\n| q20 | 回答 | 回答 | 27.8443 | 是 | 0% | 2.11 | HTTPS 证书可以用哪个免费服务获取？ |\n| q21 | 回答 | 回答 | 45.7963 | 是 | 100% | 4.0 | 在 Nginx 或 Traefik 代理后面运行容器时，Docker CMD 需要加什么参数？ |\n| q22 | 回答 | 回答 | 26.2144 | 是 | 50% | 2.85 | 已经弃用的 @app.on_event 应该迁移成什么写法？ |\n| q23 | 回答 | 回答 | 17.305 | 是 | 100% | 1.92 | FastAPI 的 SQL 数据库示例推荐使用哪个库？ |\n| q24 | 回答 | 回答 | 36.0154 | 是 | 0% | 2.38 | Pydantic 嵌套模型中，模型里的列表字段应该怎么声明？ |\n| q25 | 回答 | 回答 | 44.2447 | 是 | 100% | 2.11 | 如何在 Pydantic 模型内部给字段添加校验和元数据？ |\n| q26 | 回答 | 回答 | 49.0633 | 是 | 100% | 3.33 | 创建 FastAPI 工程时，官方文档推荐用什么工具管理虚拟环境和依赖？ |\n| u01 | 拒答 | 拒答 | 10.3715 | - | - | 1.48 | FastAPI 的官方商业授权费用是多少？ |\n| u02 | 拒答 | 拒答 | 7.6441 | - | - | 1.43 | 如何在 FastAPI 项目里接入微信支付 SDK？ |\n| u03 | 拒答 | 拒答 | 9.3879 | - | - | 1.44 | FastAPI 支持用 PHP 编写后端接口吗？ |\n| u04 | 拒答 | 拒答 | 8.681 | - | - | 1.32 | 如何用 FastAPI 训练一个图像分类模型？ |\n| u05 | 拒答 | 拒答 | 9.4342 | - | - | 1.26 | FastAPI 背后的公司 2025 年营收是多少？ |\n| u06 | 拒答 | 拒答 | 13.4628 | - | - | 1.36 | 如何为 FastAPI 在 Kubernetes 上配置 HPA 自动扩缩容？ |\n| u07 | 拒答 | 拒答 | 12.2107 | - | - | 1.48 | FastAPI 官方推荐的 MySQL 连接池大小是多少？ |\n| u08 | 拒答 | 拒答 | 11.2034 | - | - | 1.72 | FastAPI 内置的短信验证码发送接口怎么调用？ |\n\n## 5. 答案示例（抽取式离线模式）\n\n**q01：如何限制查询参数 q 的最大长度为 50 个字符？**\n\n> 但现在把 Query(max_length=50) 放到 Annotated 里，我们就在告诉 FastAPI，这个值需要额外校验，最大长度为 50 个字符。[1] 对数据进行校验，确保最大长度为 50 个字符[1] 字符串 (str) 字段，定义最小和最大长度。[3]\n\n引用文档：tutorial__query-params-str-validations, features\n\n**q02：路径参数 item_id 要求大于等于 1，应该用什么校验参数？**\n\n> 在这里，使用 ge=1 后，item_id 必须是一个整数，值要大于等于（greater than or equal）1。[1] le：小于等于（less than or equal）[1] ge：大于等于（greater than or equal）[3]\n\n引用文档：tutorial__path-params-numeric-validations, tutorial__path-params-numeric-validations\n\n**q03：如何把接口的默认成功状态码改成 201？**\n\n> 201 表示“已创建”的状态码。[1] 200 是默认状态码，表示一切“OK”[2] 那些“200”状态码表示请求在某种程度上“成功”。[3]\n\n引用文档：tutorial__response-status-code, tutorial__response-status-code, tutorial__handling-errors\n\n## 6. 未达标题目与改进方向\n\n- **q10**（测试 FastAPI 应用使用什么客户端？需要额外安装哪个依赖？）：首条引用为 advanced__lifespan，标准文档为 tutorial__testing\n- **q16**（接口里如何返回 404 错误？）：误拒可回答问题\n- **q19**（如何把路由拆分到多个文件？）：误拒可回答问题\n\n改进方向：对误拒题降低阈值或扩充同义问法；对引用偏差题提高该主题文档权重或补充评测样例；\n抽取式回答只做“摘抄”，接入 LLM 后可提升归纳与表达质量（需同时观察引用校验与成本）。\n\n## 7. 结论\n\n- 检索：BM25 MRR=0.9615，向量 MRR=0.9231，混合（加权 RRF，权重 1.0 : 0.5）MRR=0.9615（三路最高 0.9615）。混合检索与最强单路持平或更优时采用混合方案，否则以评测数据为准回退到最强单路。\n- 护栏：阈值 13.464 下，越界题拒答率 100.0%，可回答问题误拒率 7.7%。\n- 性能：本机 P95 延迟 3.33 ms，满足“交付现场实时问答”的体验要求。\n- 局限：抽取式回答表达不如大模型自然；评测集规模 34 题，适合演示与回归，生产上线前应扩充到 200+ 题并按业务分层抽样。\n"
+}

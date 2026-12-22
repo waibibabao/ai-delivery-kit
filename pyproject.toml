@@ -1,0 +1,21 @@
+[project]
+name = "fde-kit"
+version = "1.0.0"
+description = "FDE 交付实战 Demo：基于真实文档的 RAG 知识库问答引擎（混合检索 + 拒答护栏 + 评测 + Web 演示）"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "httpx>=0.27"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"

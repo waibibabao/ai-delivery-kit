@@ -1,0 +1,22 @@
+# ---------- 运行时 ----------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# ---------- 运行产物 ----------
+logs/
+data/index/
+_tmp/
+_raw/
+
+# ---------- 编辑器 / 系统 ----------
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+.pytest_cache/
+.ruff_cache/

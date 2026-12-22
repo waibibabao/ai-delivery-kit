@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>交付助手 · 知识库智能问答</title>
+<style>
+  /* ============ 设计变量：改这里就能整体换肤 ============ */
+  :root {
+    --bg: #070d1a;
+    --bg-soft: #0c1528;
+    --panel: rgba(17, 27, 48, 0.82);
+    --panel-solid: #111b30;
+    --border: rgba(148, 170, 214, 0.16);
+    --border-strong: rgba(148, 170, 214, 0.30);
+    --text: #e8eefb;
+    --muted: #93a5c4;
+    --faint: #6b7d9e;
+    --accent: #5b8cff;
+    --accent-2: #37d6b0;
+    --warn: #f5b955;
+    --danger: #ff7a8a;
+    --radius: 16px;
+    --shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    --font: "Segoe UI", "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, sans-serif;
+    --mono: "Cascadia Code", Consolas, "SFMono-Regular", Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    color: var(--text);
+    background:
+      radial-gradient(900px 520px at 12% -8%, rgba(91, 140, 255, 0.22), transparent 60%),
+      radial-gradient(820px 480px at 92% 8%, rgba(55, 214, 176, 0.14), transparent 60%),
+      radial-gradient(700px 500px at 50% 110%, rgba(91, 140, 255, 0.10), transparent 65%),
+      var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  .shell { max-width: 1120px; margin: 0 auto; padding: 22px 20px 28px; min-height: 100%; display: flex; flex-direction: column; gap: 16px; }
+
+  /* ============ 顶栏 ============ */
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo {
+    width: 42px; height: 42px; border-radius: 12px; flex: none;
+    background: linear-gradient(140deg, var(--accent), #7c5cff 55%, var(--accent-2));
+    display: grid; place-items: center; box-shadow: 0 8px 24px rgba(91, 140, 255, 0.35);
+  }
+  .brand h1 { margin: 0; font-size: 19px; letter-spacing: 0.3px; font-weight: 650; }
+  .brand p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+  .pills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 12px; border-radius: 999px; font-size: 12.5px; color: var(--muted);
+    background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border); white-space: nowrap;
+  }
+  .pill b { color: var(--text); font-weight: 600; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 10px var(--accent-2); flex: none; }
+
+  /* ============ 主面板 ============ */
+  .panel {
+    flex: 1; min-height: 540px; height: calc(100vh - 210px);
+    display: flex; flex-direction: column;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 22px;
+    box-shadow: var(--shadow); backdrop-filter: blur(14px); overflow: hidden;
+  }
+  .messages { flex: 1; overflow-y: auto; padding: 26px 26px 10px; scroll-behavior: smooth; }
+  .messages::-webkit-scrollbar { width: 8px; }
+  .messages::-webkit-scrollbar-thumb { background: rgba(148, 170, 214, 0.22); border-radius: 8px; }
+
+  /* 欢迎区 */
+  .welcome { max-width: 660px; margin: 26px auto 8px; text-align: center; }
+  .welcome .orb {
+    width: 62px; height: 62px; margin: 0 auto 16px; border-radius: 18px;
+    background: linear-gradient(140deg, rgba(91,140,255,.22), rgba(55,214,176,.14));
+    border: 1px solid var(--border-strong); display: grid; place-items: center;
+  }
+  .welcome h2 { margin: 0 0 8px; font-size: 24px; font-weight: 650; letter-spacing: 0.3px; }
+  .welcome p { margin: 0 auto 22px; color: var(--muted); font-size: 14px; line-height: 1.75; max-width: 540px; }
+  .chips { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: left; }
+  .chip {
+    appearance: none; cursor: pointer; text-align: left; color: var(--text); font: inherit; font-size: 13.5px; line-height: 1.55;
+    padding: 13px 15px; border-radius: 14px; background: rgba(255,255,255,0.035); border: 1px solid var(--border);
+    transition: transform .15s ease, border-color .15s ease, background .15s ease;
+  }
+  .chip:hover { transform: translateY(-2px); border-color: rgba(91,140,255,.55); background: rgba(91,140,255,.10); }
+  .chip span { display: block; font-size: 11.5px; color: var(--faint); margin-bottom: 4px; letter-spacing: .4px; }
+
+  /* 消息 */
+  .msg { display: flex; gap: 12px; margin-bottom: 20px; animation: rise .22s ease-out both; }
+  /* 只做轻微位移动画，不动 opacity：避免首帧透明闪烁，也让截图/录屏更稳定 */
+  @keyframes rise { from { transform: translateY(6px); } to { transform: none; } }
+  .msg.user { justify-content: flex-end; }
+  .msg.user .bubble {
+    max-width: 72%; padding: 12px 16px; border-radius: 16px 16px 4px 16px; line-height: 1.7; font-size: 14.5px;
+    background: linear-gradient(135deg, rgba(91,140,255,.95), rgba(108,92,255,.92)); color: #fff; white-space: pre-wrap; word-break: break-word;
+    box-shadow: 0 8px 22px rgba(91,140,255,.25);
+  }
+  .avatar {
+    width: 34px; height: 34px; border-radius: 11px; flex: none; display: grid; place-items: center; margin-top: 2px;
+    background: linear-gradient(140deg, rgba(55,214,176,.26), rgba(91,140,255,.22)); border: 1px solid var(--border-strong);
+  }
+  .bot-body { max-width: calc(100% - 46px); min-width: 0; }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 12px; color: var(--faint); }
+  .tag { padding: 2px 9px; border-radius: 999px; font-size: 11.5px; border: 1px solid var(--border); color: var(--muted); background: rgba(255,255,255,.03); }
+  .tag.ok { color: #7ff0d2; border-color: rgba(55,214,176,.35); background: rgba(55,214,176,.08); }
+  .tag.warn { color: #ffd18a; border-color: rgba(245,185,85,.35); background: rgba(245,185,85,.08); }
+  .tag.accent { color: #a9c3ff; border-color: rgba(91,140,255,.4); background: rgba(91,140,255,.10); }
+  .answer {
+    background: rgba(255,255,255,.035); border: 1px solid var(--border); border-radius: 4px 16px 16px 16px;
+    padding: 14px 16px; font-size: 14.5px; line-height: 1.85; white-space: pre-wrap; word-break: break-word;
+  }
+  .answer.refused { border-color: rgba(245,185,85,.32); background: rgba(245,185,85,.06); }
+  .ref { color: var(--accent-2); font-family: var(--mono); font-size: 12px; font-weight: 600; margin: 0 1px; }
+
+  /* 引用卡片 */
+  .cites { margin-top: 10px; display: grid; gap: 8px; }
+  .cites-title { font-size: 12px; color: var(--faint); letter-spacing: .5px; margin-top: 2px; }
+  .citation {
+    display: flex; gap: 10px; padding: 11px 13px; border-radius: 12px; border: 1px solid var(--border);
+    background: rgba(9, 16, 30, 0.55); transition: border-color .15s ease;
+  }
+  .citation:hover { border-color: var(--border-strong); }
+  .cidx {
+    width: 24px; height: 24px; flex: none; border-radius: 8px; display: grid; place-items: center;
+    font-family: var(--mono); font-size: 12px; color: #9fb9ff; background: rgba(91,140,255,.14); border: 1px solid rgba(91,140,255,.25);
+  }
+  .cmain { min-width: 0; flex: 1; }
+  .ctitle { font-size: 13px; font-weight: 600; color: #dbe5f8; line-height: 1.5; }
+  .cheading { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .csnippet { font-size: 12.5px; color: #8b9dbb; margin-top: 5px; line-height: 1.65; }
+  .clink { display: inline-block; margin-top: 6px; font-size: 12px; color: var(--accent); text-decoration: none; }
+  .clink:hover { text-decoration: underline; }
+
+  /* 反馈 */
+  .fb-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 12px; color: var(--faint); }
+  .fb-btn {
+    appearance: none; cursor: pointer; font: inherit; font-size: 12.5px; color: var(--muted);
+    padding: 4px 11px; border-radius: 999px; border: 1px solid var(--border); background: rgba(255,255,255,.03);
+    transition: all .15s ease;
+  }
+  .fb-btn:hover:not(:disabled) { color: var(--text); border-color: var(--border-strong); }
+  .fb-btn.active { color: #7ff0d2; border-color: rgba(55,214,176,.45); background: rgba(55,214,176,.10); }
+  .fb-btn:disabled { cursor: default; opacity: .8; }
+
+  /* 打字动画 */
+  .typing { display: inline-flex; gap: 5px; align-items: center; padding: 14px 18px; }
+  .typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); animation: blink 1.2s infinite ease-in-out; }
+  .typing i:nth-child(2) { animation-delay: .18s; }
+  .typing i:nth-child(3) { animation-delay: .36s; }
+  @keyframes blink { 0%, 80%, 100% { opacity: .25; transform: scale(.85); } 40% { opacity: 1; transform: scale(1); } }
+
+  /* ============ 输入区 ============ */
+  .composer-wrap { border-top: 1px solid var(--border); padding: 14px 18px 16px; background: rgba(8, 14, 27, 0.6); }
+  .composer {
+    display: flex; align-items: flex-end; gap: 10px; padding: 8px 8px 8px 16px; border-radius: 16px;
+    background: rgba(255,255,255,.045); border: 1px solid var(--border); transition: border-color .15s ease;
+  }
+  .composer:focus-within { border-color: rgba(91,140,255,.55); box-shadow: 0 0 0 3px rgba(91,140,255,.12); }
+  .composer textarea {
+    flex: 1; resize: none; border: 0; outline: 0; background: transparent; color: var(--text);
+    font: inherit; font-size: 14.5px; line-height: 1.6; padding: 8px 0; max-height: 130px; min-height: 24px;
+  }
+  .composer textarea::placeholder { color: var(--faint); }
+  .send {
+    appearance: none; cursor: pointer; flex: none; height: 40px; padding: 0 18px; border-radius: 12px; border: 0;
+    font: inherit; font-size: 14px; font-weight: 600; color: #fff;
+    background: linear-gradient(135deg, var(--accent), #6a6cff); box-shadow: 0 8px 20px rgba(91,140,255,.30);
+    transition: transform .12s ease, opacity .12s ease;
+  }
+  .send:hover:not(:disabled) { transform: translateY(-1px); }
+  .send:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+  .hint { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 9px; padding: 0 4px; font-size: 11.5px; color: var(--faint); }
+  .hint kbd { font-family: var(--mono); font-size: 11px; padding: 1px 5px; border-radius: 4px; border: 1px solid var(--border); background: rgba(255,255,255,.04); color: var(--muted); }
+
+  .toast { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(20px); opacity: 0; pointer-events: none;
+    background: #16233d; border: 1px solid var(--border-strong); color: var(--text); padding: 9px 16px; border-radius: 999px; font-size: 13px;
+    transition: all .25s ease; box-shadow: var(--shadow); z-index: 9; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 720px) {
+    .shell { padding: 14px 12px 18px; }
+    .panel { height: calc(100vh - 190px); border-radius: 18px; }
+    .messages { padding: 18px 14px 8px; }
+    .chips { grid-template-columns: 1fr; }
+    .msg.user .bubble { max-width: 86%; }
+    .bot-body { max-width: calc(100% - 44px); }
+    .brand p { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <!-- 顶栏：品牌 + 运行状态 -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2.5 20 7v10l-8 4.5L4 17V7l8-4.5Z" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M8.2 11.6 11 14.4l4.8-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1>交付助手 · 知识库智能问答</h1>
+        <p>RAG 检索增强 · 引用可溯源 · 答不了会明确拒答</p>
+      </div>
+    </div>
+    <div class="pills">
+      <span class="pill"><span class="dot"></span><b id="pillDocs">知识库 -- 篇</b></span>
+      <span class="pill">索引 <b id="pillChunks">-- 块</b></span>
+      <span class="pill">模式 <b id="pillMode">--</b></span>
+      <span class="pill" id="pillStats">累计问答 -- 次</span>
+    </div>
+  </header>
+
+  <!-- 主面板 -->
+  <main class="panel">
+    <section class="messages" id="messages" aria-live="polite">
+      <div class="welcome" id="welcome">
+        <div class="orb" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8" stroke="#9fb9ff" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="12" cy="12" r="3.2" stroke="#7ff0d2" stroke-width="1.6"/>
+          </svg>
+        </div>
+        <h2>把文档变成可溯源的答案</h2>
+        <p>知识库来自 FastAPI 官方中文文档的真实章节。每个回答都会给出原文出处，找不到依据时会直接拒答，而不是编造。</p>
+        <div class="chips" id="chips"></div>
+      </div>
+    </section>
+
+    <div class="composer-wrap">
+      <form class="composer" id="form" autocomplete="off">
+        <textarea id="input" rows="1" maxlength="500" placeholder="输入你的问题，例如：如何限制查询参数的最大长度？" aria-label="输入问题"></textarea>
+        <button class="send" id="send" type="submit">发送</button>
+      </form>
+      <div class="hint">
+        <span><kbd>Enter</kbd> 发送 · <kbd>Shift</kbd> + <kbd>Enter</kbd> 换行 · 最多 500 字</span>
+        <span>回答由检索结果生成，请以引用原文为准</span>
+      </div>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   前端逻辑说明（原生 JS，无任何框架/外链，断网可用）
+   1. 初始化：调 /health 与 /api/stats 填充顶栏状态
+   2. 提问：POST /api/ask，把回答、置信度、耗时、引用卡片渲染成聊天气泡
+   3. 反馈：POST /api/feedback，把 request_id 和赞/踩写入服务端日志
+   4. 安全：所有动态文本一律用 textContent 写入，不拼 innerHTML，天然防 XSS
+   ===================================================================== */
+(function () {
+  "use strict";
+
+  // ---------- 常量与 DOM 引用 ----------
+  var SUGGESTIONS = [
+    { tag: "参数校验", text: "如何限制查询参数 q 的最大长度为 50 个字符？" },
+    { tag: "容器部署", text: "在 Docker 容器里运行 FastAPI 应用，Dockerfile 的 CMD 怎么写？" },
+    { tag: "中间件", text: "添加多个中间件时，哪个中间件最先处理请求？" },
+    { tag: "越界测试", text: "FastAPI 的官方商业授权费用是多少？" }
+  ];
+  var MODE_LABEL = { extractive: "抽取式回答", llm: "大模型回答", llm_fallback: "大模型降级", refusal: "拒答" };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var messagesEl = $("messages");
+  var welcomeEl = $("welcome");
+  var formEl = $("form");
+  var inputEl = $("input");
+  var sendEl = $("send");
+  var toastEl = $("toast");
+  var loading = false;
+  var toastTimer = null;
+
+  // ---------- 小工具 ----------
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2000);
+  }
+  function scrollToBottom() {
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+  function pct(x) { return (x * 100).toFixed(1) + "%"; }
+
+  // ---------- 欢迎区推荐问题 ----------
+  function renderChips() {
+    var chips = $("chips");
+    SUGGESTIONS.forEach(function (item) {
+      var btn = el("button", "chip");
+      btn.type = "button";
+      btn.appendChild(el("span", "", item.tag));
+      btn.appendChild(document.createTextNode(item.text));
+      btn.addEventListener("click", function () { ask(item.text); });
+      chips.appendChild(btn);
+    });
+  }
+
+  // ---------- 顶栏状态 ----------
+  function refreshStatus() {
+    fetch("/health").then(function (r) { return r.json(); }).then(function (h) {
+      $("pillDocs").textContent = "知识库 " + h.doc_count + " 篇";
+      $("pillChunks").textContent = h.chunk_count + " 块";
+      $("pillMode").textContent = h.mode === "llm" ? "大模型 + 检索" : "离线抽取式";
+      return fetch("/api/stats");
+    }).then(function (r) { return r.json(); }).then(function (s) {
+      var text = "累计问答 " + s.requests_total + " 次";
+      if (s.requests_total > 0) text += " · 拒答率 " + pct(s.refusal_rate) + " · P95 " + s.latency_p95_ms + " ms";
+      $("pillStats").textContent = text;
+    }).catch(function () { /* 状态加载失败不影响提问 */ });
+  }
+
+  // ---------- 消息渲染 ----------
+  function hideWelcome() {
+    if (welcomeEl && welcomeEl.parentNode) welcomeEl.parentNode.removeChild(welcomeEl);
+    welcomeEl = null;
+  }
+
+  function appendUser(text) {
+    hideWelcome();
+    var wrap = el("div", "msg user");
+    wrap.appendChild(el("div", "bubble", text));
+    messagesEl.appendChild(wrap);
+    scrollToBottom();
+  }
+
+  // 把答案里的 [1] [2] 渲染成高亮的小标签（仍用纯文本节点，安全）
+  function renderAnswerText(container, text) {
+    var parts = String(text || "").split(/(\[\d+\])/g);
+    parts.forEach(function (part) {
+      if (/^\[\d+\]$/.test(part)) {
+        container.appendChild(el("span", "ref", part));
+      } else if (part) {
+        container.appendChild(document.createTextNode(part));
+      }
+    });
+  }
+
+  function appendTyping() {
+    var wrap = el("div", "msg bot");
+    wrap.id = "typing";
+    var avatar = el("div", "avatar");
+    avatar.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 20 7v10l-8 4.5L4 17V7l8-4.5Z" stroke="#9fb9ff" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+    var body = el("div", "bot-body");
+    var ans = el("div", "answer typing");
+    ans.appendChild(el("i")); ans.appendChild(el("i")); ans.appendChild(el("i"));
+    body.appendChild(ans);
+    wrap.appendChild(avatar);
+    wrap.appendChild(body);
+    messagesEl.appendChild(wrap);
+    scrollToBottom();
+  }
+
+  function removeTyping() {
+    var t = $("typing");
+    if (t && t.parentNode) t.parentNode.removeChild(t);
+  }
+
+  function appendBot(data) {
+    var wrap = el("div", "msg bot");
+    var avatar = el("div", "avatar");
+    avatar.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 20 7v10l-8 4.5L4 17V7l8-4.5Z" stroke="#9fb9ff" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+    var body = el("div", "bot-body");
+
+    // 元信息行：模式 / 置信度 / 耗时
+    var meta = el("div", "meta");
+    var modeTag = el("span", "tag " + (data.refused ? "warn" : (data.mode === "llm" ? "accent" : "ok")), MODE_LABEL[data.mode] || data.mode);
+    meta.appendChild(modeTag);
+    meta.appendChild(el("span", "", "置信度 " + Number(data.confidence).toFixed(1) + " / 阈值 " + Number(data.threshold).toFixed(1)));
+    meta.appendChild(el("span", "", "耗时 " + Number(data.latency_ms).toFixed(1) + " ms"));
+    if (data.error) meta.appendChild(el("span", "tag warn", "已降级"));
+    body.appendChild(meta);
+
+    // 答案正文
+    var ans = el("div", "answer" + (data.refused ? " refused" : ""));
+    renderAnswerText(ans, data.answer);
+    body.appendChild(ans);
+
+    // 引用卡片
+    if (data.citations && data.citations.length) {
+      var box = el("div", "cites");
+      box.appendChild(el("div", "cites-title", "引用来源（" + data.citations.length + " 条）"));
+      data.citations.forEach(function (c) {
+        var card = el("div", "citation");
+        card.appendChild(el("div", "cidx", String(c.index)));
+        var main = el("div", "cmain");
+        main.appendChild(el("div", "ctitle", "《" + c.title + "》"));
+        if (c.heading) main.appendChild(el("div", "cheading", c.heading));
+        main.appendChild(el("div", "csnippet", c.snippet || ""));
+        if (c.source_url) {
+          var link = el("a", "clink", "查看原文 ↗");
+          link.href = c.source_url; link.target = "_blank"; link.rel = "noopener noreferrer";
+          main.appendChild(link);
+        }
+        card.appendChild(main);
+        box.appendChild(card);
+      });
+      body.appendChild(box);
+    }
+
+    // 反馈按钮（仅非拒答时展示，拒答也可以点“没帮助”）
+    var fb = el("div", "fb-row");
+    fb.appendChild(el("span", "", "这个回答有帮助吗？"));
+    var up = el("button", "fb-btn", "有帮助");
+    var down = el("button", "fb-btn", "没帮助");
+    up.type = "button"; down.type = "button";
+    var note = el("span", "");
+    function sendFeedback(helpful, btn) {
+      up.disabled = true; down.disabled = true;
+      btn.classList.add("active");
+      fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ request_id: data.request_id, helpful: helpful, comment: "" })
+      }).then(function (r) {
+        if (!r.ok) throw new Error("bad status");
+        note.textContent = "感谢反馈，已记录";
+        toast("反馈已提交");
+      }).catch(function () {
+        note.textContent = "反馈提交失败";
+        up.disabled = false; down.disabled = false;
+      });
+    }
+    up.addEventListener("click", function () { sendFeedback(true, up); });
+    down.addEventListener("click", function () { sendFeedback(false, down); });
+    fb.appendChild(up); fb.appendChild(down); fb.appendChild(note);
+    body.appendChild(fb);
+
+    wrap.appendChild(avatar);
+    wrap.appendChild(body);
+    messagesEl.appendChild(wrap);
+    scrollToBottom();
+  }
+
+  function appendError(message) {
+    var wrap = el("div", "msg bot");
+    var avatar = el("div", "avatar");
+    avatar.textContent = "!";
+    var body = el("div", "bot-body");
+    var ans = el("div", "answer refused", message);
+    body.appendChild(ans);
+    wrap.appendChild(avatar); wrap.appendChild(body);
+    messagesEl.appendChild(wrap);
+    scrollToBottom();
+  }
+
+  // ---------- 提问主流程 ----------
+  function setLoading(flag) {
+    loading = flag;
+    sendEl.disabled = flag;
+    inputEl.disabled = flag;
+  }
+
+  function ask(question) {
+    var q = String(question || "").trim();
+    if (!q || loading) return;
+    appendUser(q);
+    inputEl.value = "";
+    autoGrow();
+    setLoading(true);
+    appendTyping();
+
+    fetch("/api/ask", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question: q })
+    }).then(function (resp) {
+      return resp.json().then(function (payload) { return { ok: resp.ok, payload: payload }; });
+    }).then(function (res) {
+      removeTyping();
+      if (!res.ok) {
+        var detail = res.payload && res.payload.detail ? res.payload.detail : "请求失败";
+        if (typeof detail !== "string") detail = "输入格式不正确";
+        appendError("出错了：" + detail);
+      } else {
+        appendBot(res.payload);
+      }
+      refreshStatus();
+    }).catch(function () {
+      removeTyping();
+      appendError("网络异常，请确认服务已启动（python run_demo.py serve）。");
+    }).finally(function () {
+      setLoading(false);
+      inputEl.focus();
+    });
+  }
+
+  // ---------- 输入框自适应高度 ----------
+  function autoGrow() {
+    inputEl.style.height = "auto";
+    inputEl.style.height = Math.min(inputEl.scrollHeight, 130) + "px";
+  }
+
+  formEl.addEventListener("submit", function (e) {
+    e.preventDefault();
+    ask(inputEl.value);
+  });
+  inputEl.addEventListener("input", autoGrow);
+  inputEl.addEventListener("keydown", function (e) {
+    // Enter 发送；Shift+Enter 换行；输入法组合输入期间不触发发送
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+      e.preventDefault();
+      ask(inputEl.value);
+    }
+  });
+
+  // ---------- 启动 ----------
+  renderChips();
+  refreshStatus();
+  inputEl.focus();
+
+  // 支持通过链接直达提问：/?q=问题内容 （方便演示时直接分享某个问题）
+  try {
+    var preset = new URLSearchParams(window.location.search).get("q");
+    if (preset && preset.trim()) {
+      setTimeout(function () { ask(preset.trim()); }, 200);
+    }
+  } catch (err) { /* 老浏览器不支持 URLSearchParams 时忽略 */ }
+})();
+</script>
+</body>
+</html>

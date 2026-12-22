@@ -1,0 +1,21 @@
+# 不需要进入镜像的文件（缩小构建上下文、加快构建、避免泄露本地数据）
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.git/
+.gitignore
+.github/
+tests/
+docs/
+reports/
+logs/
+data/index/
+_tmp/
+_raw/
+.env
+.env.*
+.idea/
+.vscode/
+*.png
